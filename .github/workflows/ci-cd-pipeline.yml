@@ -1,0 +1,25 @@
+name: E-Commerce CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      - name: Set up Python environment
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Run Automated Tests
+        run: |
+          python app.py
+          python test_app.py
+
+      - name: Simulate Automated Deployment
+        run: echo "Tests passed! Deploying E-Commerce App to production server..."
